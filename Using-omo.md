@@ -2,7 +2,7 @@
 
 The screen is a scrolling history with a prompt at the bottom.
 
-- **Each query or note** is followed by one line for each tool the model used. The line names the tool, the places it read grouped by source, and how often it ran, for example `✓ read kirchhoff.md:9, 32`, `✓ grep ×2` or `✓ search_map`. These lines show only *where* the model looked. Grep patterns, search words and anything else the model wrote are never shown.
+- **Each query or note** is followed by one line for each tool the model used. The line says in fixed words what the tool did, the places it read grouped by source, and how often it ran, for example `✓ read kirchhoff.md:9, 32`, `✓ searched ×2`, `✓ checked your record` or `✓ chose paths: 3 passages`. When the last step of a task is tried again, only how the last try went is shown. These lines show only *where* the model looked. Search patterns, search words and anything else the model wrote are never shown.
 - **What was found** follows those lines: the paths to read, or a judgement to answer.
 - **The status line** under the prompt shows:
   - the models: one name when every task uses the same model, otherwise the tasks on each;
@@ -60,15 +60,17 @@ Enter on an empty prompt does nothing. **Up arrow** brings back what you typed b
 
 ## Notes and judgements
 
-A note is something you write in your own words. The model checks each statement in it against your sources and returns three lists of passages. omo shows them verbatim under fixed labels:
+A note is something you write in your own words. The model checks each statement in it against your sources and matches it to passages of three kinds. omo shows them verbatim under fixed headings:
 
-| Label | Meaning | If you keep it |
+| Heading | Meaning | If you agree |
 |---|---|---|
-| **agrees with** | The passage states what your note states | The passage counts as understood |
-| **contradicts** | The passage states something your note gets wrong | The passage is offered first until you read it again or show it in another note |
-| **leaves out** | The passage covers a step toward your current query that the note skips | The passage is offered first until you read it |
+| **says the same as your note** | The passage states what your note states | The passage counts as understood |
+| **says otherwise than your note** | The passage states something your note gets wrong | The passage is offered first until you read it again or show it in another note |
+| **your note leaves out** | The passage covers a step toward your current query that the note skips | The passage is offered first until you read it |
 
-The passages appear in place of the prompt. Each one is kept (✓) unless you reject it (✗) with **space**. **Enter** confirms, and **esc** rejects them all. Only the passages you keep count. What you reject is recorded as your contest and changes nothing. A judgement that points at nothing is not shown to you.
+Then the question appears in place of the prompt: your note again, one row per passage with its place and first words, and a line on what agreeing with each kind does. Each row starts agreed with (✓). **Space** switches the selected row between agreeing and disagreeing (✗), and its words change with it. **Enter** confirms, and **esc** disagrees with all of them. Only the passages you agree with count. A disagreement is recorded as your contest and changes nothing. A judgement that points at nothing is not shown to you.
+
+The question's title and the words on each row are written by the notes model, in your note's own terms. For a note that point particles have no volume, the title might read *Do these say what you said about volume?*, and a row *says mass has no volume*, which turns into *doesn't say mass has no volume* when you disagree. Until those words come, usually within a second or two, the question shows fixed ones: *Do these passages match your note?*, and rows that read *says the same* / *doesn't say the same*, *says otherwise* / *doesn't say otherwise*, or *you left this out* / *not needed here*. These labels are the only text a model writes for you to read. They only ask or name what you are choosing, and never explain or say whether you are right. A title over 80 characters, a row over 48, or labels that take longer than 8 seconds are not shown, and the fixed words stay. Rows are replaced all together or not at all.
 
 `/judgements` lists the judged notes of this folder, latest first, with what you kept of each, and lets you change your answer. The change applies as if you had given it the first time: the graph is rebuilt from the record with your final answers.
 
