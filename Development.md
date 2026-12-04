@@ -53,16 +53,15 @@ Publishing to npm needs an `NPM_TOKEN` repository secret: an npm granular access
 
 ## Brand
 
-The product page and the brand assets live in a separate repository and are served at [on-my-own.pages.dev](https://on-my-own.pages.dev/), so this repository holds only the program and its tests. The package README and this wiki load the banner from there.
+The product page and the brand assets live in a separate repository and are served at [omo.lprsrts.com](https://omo.lprsrts.com/), so this repository holds only the program and its tests. The package README and this wiki load the banner from there.
 
 | Asset | Use |
 |---|---|
-| [`logo.png`](https://on-my-own.pages.dev/assets/logo.png) | The mark, for any page: o, m and o laid in real river pebbles, the first o in dark green-grey stones with a piece of cobalt sea glass in its ring, the m in mauve, the last o in cream and ochre |
-| [`icon.png`](https://on-my-own.pages.dev/assets/icon.png) | The mark laid on forest soil, in a rounded tile: favicon and app icon |
-| [`banner.webp`](https://on-my-own.pages.dev/assets/banner.webp) | The README banner (1280 × 640): the mark on forest soil with loose pebbles and sea glass, the name under a pane of liquid glass, running as film under real film grain |
-| [`banner.png`](https://on-my-own.pages.dev/assets/banner.png) | The banner's first frame: the repository's social preview |
+| [`icon.png`](https://omo.lprsrts.com/assets/icon.png) | Four tiles of the field with a path trodden up to a lantern: favicon and app icon |
+| [`banner.webp`](https://omo.lprsrts.com/assets/banner.webp) | The README banner (1280 × 640): the product page in small, acting out one query in omo's window while its trail is trodden through the field |
+| [`banner.png`](https://omo.lprsrts.com/assets/banner.png) | The banner's last frame, the finished map: the repository's social preview |
 
-The brand is composed from photographs, all CC0 or public domain: forest soil and river pebbles from Poly Haven, sea glass and a scan of Kodak T-Max 100 grain from Wikimedia Commons. The site repository lists each with its source.
+The page and the brand are drawn in code: a procedural pixel tileset and a field where grass grows and trails are trodden, as omo finds its way through a folder, with omo's terminal window over it. The banner is drawn from the page's own field, so the two always match.
 
 omo names itself `on-my-own` to providers: its `User-Agent` is `on-my-own/<version>`, and providers that credit apps (OpenRouter) are given the name and the product page from `package.json`'s `homepage`. Pi is credited as the libraries omo is built on, never as the app.
 
