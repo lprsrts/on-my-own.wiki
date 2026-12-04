@@ -25,6 +25,8 @@ The screen is a scrolling history with a prompt at the bottom.
 
 Inline, when a folder opens, omo shows its last 10 queries in short, oldest first. Each one lists the passages read, grouped by source (`read thesis.pdf · pages 19-23`), your notes in full, and your answer to each judgement. Below them are the paths of the latest query you still have to read. Older queries are under `/history`. When you quit, only this history stays in the terminal.
 
+A folder opens where you left it: the paths still to read, the passage you read last (a note typed on the path list is about it), what you typed there before under ↑, and any words left in the prompt. A note left unchecked because you quit while it was being judged is named, and `/check` judges it. A folder you moved or renamed is recognised by its files, and omo asks whether to carry its history over (see [[Store and Ledger]]).
+
 ## How passages look
 
 Passages are shown as they are in the source, never paraphrased:
@@ -137,12 +139,13 @@ Typing `/` completes commands, and their arguments as you type. Tab after a comm
 | `/thinking [task] <level>` | Sets the level if the model offers it. Otherwise omo names the levels it does offer, or says the model cannot think |
 | `/login`, `/login <provider>` | Signs in to a model provider, or stores a search service's key (`brave`, `openalex`) |
 | `/logout` | Removes a stored sign-in or key |
-| `/history` | Lists every query of this folder as a tree, latest first, each detour under the query it came from, with how many passages it still has to read. Picking one shows it in short and takes it up again, with its latest paths |
+| `/history` | Lists every query of this folder as a tree, latest first, each detour under the query it came from, with how many passages it still has to read. Picking one offers to continue it, which shows it in short and takes it up again with its latest paths, or to delete it with its detours |
 | `/back` | Leaves the current detour unfinished and goes back to the query it came from |
+| `/check` | Has the guide judge the note left unchecked when omo was quit while judging it |
 | `/fullscreen`, `/inline` | Switches between drawing fullscreen, with the whole record scrolling, and drawing in the terminal's scrollback. Remembered for the next start |
-| `/judgements` | Lists judged notes and lets you change what you kept |
+| `/judgements` | Lists judged notes. Picking one offers to change what you kept, or to delete the note with its judgement |
 | `/record` | Shows how many mapped passages are understood, read, faded and contradicted, and how many of your notes have an accepted judgement |
-| `/data` | Shows what omo keeps and where. Starts a new ledger, or deletes the ledgers set aside or the whole store (see [[Store and Ledger]]) |
+| `/data` | Shows what omo keeps and where. Lists the folders it knows, each with its history and copies to delete; starts a new ledger; deletes the ledgers set aside, copies nothing uses, or the whole store (see [[Store and Ledger]]) |
 | `/quit` | Exits |
 
 The tasks are `map` (finding paths for a query), `judge` (checking a note) and `transcribe` (reading your files and image sources).

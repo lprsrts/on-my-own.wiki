@@ -49,7 +49,7 @@ A note follows the same route through the `judge` task. Its judgement is recorde
 | `src/guide-tools.ts` | `search_map`, `assume_reader`, `offer_paths`, `judge_claim`, `give_transcript`, and the outside search and add tools |
 | `src/tools.ts` | The guide's read-only file tools (`read`, `grep`, `find`, `ls`) in plain Node, confined to the reading room |
 | `src/graph.ts` | The understanding graph: walked and understood, fading, circle refusal, the fringe |
-| `src/ledger.ts` | The append-only record and what the guide is told of it |
+| `src/ledger.ts` | The append-only record, what the guide is told of it, whose each event is, and deleting from it for good |
 | `src/units.ts` | Cutting reading copies into units, widening pointers, finding units again after an edit |
 | `src/sources.ts` | Turning a pointer into verbatim lines, or refusing it; quoting and re-finding passages |
 | `src/room.ts` | Keeping the reading copies in step with the sources folder; adding web sources and dropped files |
@@ -63,7 +63,7 @@ A note follows the same route through the `judge` task. Its judgement is recorde
 | `src/auth.ts` | `/login` and `/logout` |
 | `src/credentials.ts` | Locked, atomic writes of `auth.json` |
 | `src/config.ts` | The settings folder, the store's location, `config.json` and its limits |
-| `src/store.ts` | What the store holds and its size; setting a ledger aside; deleting, for `/data` |
+| `src/store.ts` | What the store holds and its size; the folders it knows; setting a ledger aside; deleting a folder or unused copies, for `/data`; finding a moved folder |
 | `src/identity.ts` | The name and version omo gives providers |
 
 ## Design rules the code keeps
