@@ -15,7 +15,7 @@ What omo keeps about your sources lives in the **store**:
 | `web/` | The originals of web pages and PDFs, shared by every folder. A page fetched for one folder is not fetched again for another |
 | `ledger.jsonl` | The ledger |
 | `ledger-<time>.jsonl` | Ledgers set aside, named for when. omo does not read them |
-| `renders/` | PDF page images shown in the terminal |
+| `renders/` | PDF page images shown in the terminal, read back when a passage is shown again |
 | `captures/` | Your files that were transcribed, each named by a hash of its content |
 | `readings/` | The transcribed text of each image source, named by a hash of the image, so an image is read once for every folder |
 | `pasted/` | Images pasted with ctrl+v |
@@ -47,7 +47,7 @@ Pointers in the ledger are lists of unit ids. **The guide's own words are never 
 
 ### History
 
-A folder's history is built from the ledger: one entry per query, with what was read, noted and judged under it, ordered by last activity. A folder opens with its last 10 queries. `/history` lists all of them as a tree of detours and takes one up again.
+A folder's history is built from the ledger: one entry per query, with what was read, noted and judged under it, ordered by last activity. Fullscreen, a folder opens with its whole record replayed from the ledger; inline, with its last 10 queries in short. `/history` lists all of them as a tree of detours and takes one up again.
 
 ## Managing your data
 

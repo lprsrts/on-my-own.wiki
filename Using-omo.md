@@ -1,5 +1,16 @@
 ## The screen
 
+omo draws **fullscreen** by default, in the terminal's alternate screen, as a pager does. The header stays at the top and the prompt, path list and status line at the bottom; the record scrolls between them.
+
+- **Scroll** with the mouse wheel or trackpad, page up and page down. **Ctrl+shift+F** searches the record. Dragging selects text and copies it. Clicking a passage's origin opens the source.
+- **The whole record** of the folder is there from the start, as it happened: each query under the way it was on, every passage you read as it was shown (PDF passages as the page itself, where the terminal draws images), every note in full, and your answer to each judgement. A return to a query reads `back to: …`.
+- **Pages draw as they come.** A PDF page drawn before is read back from the store. One never drawn shows its text when the folder opens and is drawn into its place after, the latest first, so a long record opens at once.
+- **Quitting** leaves the terminal as it was before omo. The record stays in omo, not in the scrollback.
+
+Images need a terminal with the Kitty graphics protocol, such as Ghostty or Kitty. In iTerm2, fullscreen shows a placeholder where an image would be, since its image protocol cannot move pictures as the view scrolls; use `/inline` there.
+
+**`/inline`** draws in the terminal's own scrollback instead, and **`/fullscreen`** goes back. Each switches at once, keeps what you were doing, and is remembered (`"screen"` in `config.json`). Inline, the terminal keeps what scrolls off as it was drawn and omo cannot draw it again, so a folder opens with less (see below).
+
 The screen is a scrolling history with a prompt at the bottom.
 
 - **Each query or note** is followed by one line for each tool the model used. The line says in fixed words what the tool did, the places it read grouped by source, and how often it ran, for example `✓ read kirchhoff.md:9, 32`, `✓ searched ×2`, `✓ checked your record` or `✓ chose paths: 3 passages`. When the last step of a task is tried again, only how the last try went is shown. These lines show only *where* the model looked. Search patterns, search words and anything else the model wrote are never shown.
@@ -12,7 +23,7 @@ The screen is a scrolling history with a prompt at the bottom.
 
   On a narrow terminal the keys always fit, and the rest is cut, models first.
 
-When a folder opens, omo shows its last 10 queries in short, oldest first. Each one lists the passages read, grouped by source (`read thesis.pdf · pages 19-23`), your notes in full, and your answer to each judgement. Below them are the paths of the latest query you still have to read. Older queries are under `/history`. When you quit, only this history stays in the terminal.
+Inline, when a folder opens, omo shows its last 10 queries in short, oldest first. Each one lists the passages read, grouped by source (`read thesis.pdf · pages 19-23`), your notes in full, and your answer to each judgement. Below them are the paths of the latest query you still have to read. Older queries are under `/history`. When you quit, only this history stays in the terminal.
 
 ## How passages look
 
@@ -128,6 +139,7 @@ Typing `/` completes commands, and their arguments as you type. Tab after a comm
 | `/logout` | Removes a stored sign-in or key |
 | `/history` | Lists every query of this folder as a tree, latest first, each detour under the query it came from, with how many passages it still has to read. Picking one shows it in short and takes it up again, with its latest paths |
 | `/back` | Leaves the current detour unfinished and goes back to the query it came from |
+| `/fullscreen`, `/inline` | Switches between drawing fullscreen, with the whole record scrolling, and drawing in the terminal's scrollback. Remembered for the next start |
 | `/judgements` | Lists judged notes and lets you change what you kept |
 | `/record` | Shows how many mapped passages are understood, read, faded and contradicted, and how many of your notes have an accepted judgement |
 | `/data` | Shows what omo keeps and where. Starts a new ledger, or deletes the ledgers set aside or the whole store (see [[Store and Ledger]]) |

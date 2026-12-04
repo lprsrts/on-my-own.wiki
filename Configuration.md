@@ -27,6 +27,7 @@ Every key is optional. Most are set by commands, and you can also edit the file 
 	"models": { "judge": "anthropic/claude-opus-5-5" },
 	"thinking": { "map": "high" },
 	"theme": "system",
+	"screen": "fullscreen",
 	"outside": true,
 	"limits": { "passages": 8, "needs": 4 }
 }
@@ -38,6 +39,7 @@ Every key is optional. Most are set by commands, and you can also edit the file 
 | `models.map`, `models.judge`, `models.transcribe` | `"provider/id"` | A model for one task, where it should differ from the default | `/model <task>` |
 | `defaultThinking` | level | The thinking level for every task without its own | `/thinking` for all tasks |
 | `thinking.map`, `thinking.judge`, `thinking.transcribe` | level | A thinking level for one task | `/thinking <task>` |
+| `screen` | `"fullscreen"`, `"inline"` | How omo draws. `fullscreen` (the default) scrolls the whole record itself; `inline` draws in the terminal's scrollback | `/fullscreen`, `/inline` |
 | `theme` | `"system"`, `"dark"`, `"light"` | Colours. `system` (the default) picks light or dark from the terminal's `COLORFGBG` | by hand |
 | `outside` | boolean | Whether outside sources are on when omo starts. On unless set to `false` | by hand. `/outside` changes only the session |
 | `limits` | object | Limits on the guide; see below | by hand |
