@@ -99,4 +99,20 @@ The text of units and the sources that nothing left points at go too, and the da
 
 Understanding is shared by every folder: a passage understood in a deleted folder is no longer understood anywhere.
 
+### Exporting
+
+`/export [folder]`, also in `/data`, writes the open folder's record as Markdown pages, to read outside omo: as a vault in Obsidian, or in any Markdown viewer. They go in a directory named for the folder, under the place given, the one used last (`exportTo` in `config.json`), or `~/omo-export`. A place inside the folder is refused, since omo would read it as sources.
+
+| Page | Holds |
+|---|---|
+| `<folder>.md` | The folder's path, your numbers as `/record` shows them, its queries as a tree of detours, your notes, and the passages met, grouped by where you stand with them |
+| `Queries/<day> <query>.md` | The way to the query if it is a detour, its detours, and what happened under it in order: each passage read, in full (a PDF passage as its page, with the text read from it folded), each note, each judgement |
+| `Notes/<day> <first words>.md` | Your note as written, the query it was written under, the passage it was written on, and its judgement: each passage, what it says of the note, and whether you agreed |
+| `Passages/<place>.md` | The passage as it stands (a PDF passage as its page), a link to open it where it is, where you stand with it, and when it was read and judged |
+| `assets/` | The page images |
+
+Only your words, the sources' words and pointers go in: no model text. Pages link to each other with ordinary Markdown links, so the links work in any viewer and Obsidian draws its graph and backlinks from them. Pages start with a few properties (`omo: query`, `date`, `state`), which Obsidian shows and can search.
+
+Exporting again into the same place brings the pages up to date: omo writes its pages again, and removes those it wrote before that are no longer in the record, such as a deleted note's. It keeps a list of what it wrote in `.omo-export.json` for this, and touches nothing else there, so pages of your own in the vault stay.
+
 To back up everything omo knows about you, copy `ledger.jsonl`. The reading rooms can be rebuilt from your sources and the `web/` originals.

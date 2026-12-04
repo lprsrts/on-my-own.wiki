@@ -63,6 +63,7 @@ A note follows the same route through the `judge` task. Its judgement is recorde
 | `src/auth.ts` | `/login` and `/logout` |
 | `src/credentials.ts` | Locked, atomic writes of `auth.json` |
 | `src/config.ts` | The settings folder, the store's location, `config.json` and its limits |
+| `src/export.ts` | A folder's record as Markdown pages, for `/export` |
 | `src/store.ts` | What the store holds and its size; the folders it knows; setting a ledger aside; deleting a folder or unused copies, for `/data`; finding a moved folder |
 | `src/identity.ts` | The name and version omo gives providers |
 
