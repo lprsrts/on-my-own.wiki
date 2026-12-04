@@ -1,5 +1,3 @@
-# The Understanding Graph
-
 The understanding graph decides which passages to show you next. It is rebuilt from the [[ledger|Store and Ledger]] every time omo starts, with [graphology](https://github.com/graphology/graphology) for the graph and [ts-fsrs](https://github.com/open-spaced-repetition/ts-fsrs) for retention. Nothing in it is stored apart from the ledger.
 
 ## Two layers

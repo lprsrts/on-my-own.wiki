@@ -1,5 +1,3 @@
-# Outside Sources
-
 Sometimes a step you need is not in your folder: the background a textbook assumes, or a definition your lecture notes skip. With outside sources on, the guide can search for such a step and add what it finds to your reading room. The added source then works like any other: the guide reads it, points at its passages, and gives them needs.
 
 Outside sources are **on by default**.

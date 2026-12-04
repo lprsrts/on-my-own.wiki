@@ -1,5 +1,3 @@
-# Architecture
-
 omo is TypeScript that Node 26 runs directly, with no build step. It is built on the libraries of [pi](https://github.com/earendil-works/pi), pinned to exact versions. It does not use the `pi` app or `pi-coding-agent`.
 
 | Library | Supplies |

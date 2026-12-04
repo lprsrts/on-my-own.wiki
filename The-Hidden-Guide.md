@@ -1,5 +1,3 @@
-# The Hidden Guide
-
 The **guide** is the language model behind omo. It does the reasoning: it works out what a query is after, finds the passages that lead there and what each one needs first, and checks your notes against the sources. It never writes to you. Everything it can do to reach you goes through a tool that points at lines of real files. omo checks every pointer, then prints those lines from the file itself.
 
 The guide runs on [pi-agent-core](https://github.com/earendil-works/pi)'s agent loop. Each task runs on a fresh agent with a context of its own. The guide does not see the turns of an earlier task, only your record and `search_map`.

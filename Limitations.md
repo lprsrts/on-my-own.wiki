@@ -1,5 +1,3 @@
-# Limitations
-
 omo is early, and these are known gaps.
 
 ## Sources

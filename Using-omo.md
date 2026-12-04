@@ -1,5 +1,3 @@
-# Using omo
-
 ## The screen
 
 The screen is a scrolling history with a prompt at the bottom.

@@ -1,5 +1,3 @@
-# Concepts
-
 The words below are used throughout omo, its code and this wiki.
 
 ## What you work with

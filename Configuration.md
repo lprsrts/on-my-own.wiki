@@ -1,5 +1,3 @@
-# Configuration
-
 ## The settings folder
 
 omo keeps its settings in a folder of its own:

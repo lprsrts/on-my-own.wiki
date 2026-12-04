@@ -1,5 +1,3 @@
-# Sources and the Reading Room
-
 ## Kinds of source
 
 | Source | Reading copy the guide searches | What you see |

@@ -1,5 +1,3 @@
-# Store and Ledger
-
 ## Where the store is
 
 What omo keeps about your sources lives in the **store**:

@@ -1,5 +1,3 @@
-# Getting Started
-
 ## Requirements
 
 - **Node.js 26 or later.** omo is written in TypeScript, and Node runs it directly with no build step.

@@ -1,5 +1,3 @@
-# Privacy
-
 omo runs on your machine and keeps everything it records on your machine. Data leaves it only in the cases below.
 
 ## What each model is sent
