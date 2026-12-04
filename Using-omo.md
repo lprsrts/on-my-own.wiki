@@ -1,0 +1,122 @@
+# Using omo
+
+## The screen
+
+The screen is a scrolling history with a prompt at the bottom.
+
+- **Each query or note** is followed by one line for each tool the model used. The line names the tool, the places it read grouped by source, and how often it ran, for example `✓ read kirchhoff.md:9, 32`, `✓ grep ×2` or `✓ search_map`. These lines show only *where* the model looked. Grep patterns, search words and anything else the model wrote are never shown.
+- **What was found** follows those lines: the paths to read, or a judgement to answer.
+- **The status line** under the prompt shows:
+  - the models: one name when every task uses the same model, otherwise the tasks on each;
+  - what the model has cost so far in this session;
+  - whether outside sources are on;
+  - the keys that apply at that moment.
+
+  On a narrow terminal the keys always fit, and the rest is cut, models first.
+
+When a folder opens, omo shows its last 10 queries in short, oldest first. Each one lists the passages read, grouped by source (`read thesis.pdf · pages 19-23`), your notes in full, and your answer to each judgement. Below them are the paths of the latest query you still have to read. Older queries are under `/history`. When you quit, only this history stays in the terminal.
+
+## How passages look
+
+Passages are shown as they are in the source, never paraphrased:
+
+| Source | Shown as |
+|---|---|
+| Local text or Markdown | The lines with their numbers. In Markdown, bold, italics, code and links are drawn instead of their marks, with the words unchanged |
+| Web page | The text behind a bar, with a link that opens the page at the passage |
+| PDF | The page region as an image where the terminal can show images, otherwise the extracted text. Its heading opens the PDF at that page |
+| Image | The image, where the terminal can show it, with a link to the file |
+
+Formulas in web pages:
+
+- A LaTeX formula on its own lines between `$$` is drawn as an image where the terminal can show images.
+- A short inline formula is written in Unicode when it fits on one line: `$G_{1}$` becomes G₁, and `$I = \frac{dQ}{dt}$` becomes I = dQ/(dt). Styles such as bold or calligraphic letters are lost, and a minus sign becomes a hyphen.
+- A formula that cannot be shown cleanly stays as it is in the source.
+
+## Paths
+
+A query produces a list of passages, each one **step**. Only steps whose prerequisites you have covered are shown, so the first paths sit where your understanding stops.
+
+- **Enter** on a path opens and reads it. The paths that needed it then appear, without another model call.
+- **Esc** goes from the path list to the prompt. **Down arrow** on an empty prompt goes back to the list.
+- **Tab** on a path starts a note on the highlighted passage, for when you already know it. The prompt's top edge names the passage, and **shift+tab** drops it.
+- Right after reading, **typing** (or dropping a file) goes to the prompt as a note on the passage you just read.
+
+A mark before a path tells you more about it:
+
+| Mark | Meaning |
+|---|---|
+| `↻` | You understood it before, and it has faded since. Read it again to refresh it |
+
+## The prompt and its modes
+
+**Shift+tab** cycles what plain text at the prompt is taken as. The prompt's top edge names the current mode.
+
+| Mode | Enter does |
+|---|---|
+| **Query** (default) | Maps the passages that lead to what you typed |
+| **Note** | Records your words as a note and has it judged against the sources |
+| **Source** | Adds what you typed (a web address or a file path) as a source |
+
+Enter on an empty prompt does nothing. **Up arrow** brings back what you typed before. Typing the same query again in the same folder, up to case and spacing, takes that query up again: it keeps its identity in the record, and repeating it does not count as new agreement.
+
+## Notes and judgements
+
+A note is something you write in your own words. The model checks each statement in it against your sources and returns three lists of passages. omo shows them verbatim under fixed labels:
+
+| Label | Meaning | If you keep it |
+|---|---|---|
+| **agrees with** | The passage states what your note states | The passage counts as understood |
+| **contradicts** | The passage states something your note gets wrong | The passage is offered first until you read it again or show it in another note |
+| **leaves out** | The passage covers a step toward your current query that the note skips | The passage is offered first until you read it |
+
+The passages appear in place of the prompt. Each one is kept (✓) unless you reject it (✗) with **space**. **Enter** confirms, and **esc** rejects them all. Only the passages you keep count. What you reject is recorded as your contest and changes nothing. A judgement that points at nothing is not shown to you.
+
+`/judgements` lists the judged notes of this folder, latest first, with what you kept of each, and lets you change your answer. The change applies as if you had given it the first time: the graph is rebuilt from the record with your final answers.
+
+## Dropping and pasting files
+
+A file dropped on the terminal arrives as its path, in whatever form the terminal pastes it: shell-escaped, quoted, or a `file://` address. **Ctrl+V** puts copied files in the prompt the same way. A copied image is saved as a file in the store's `pasted/` folder. Copied text is pasted as it is.
+
+What happens next depends on the mode:
+
+- **Note mode:**
+  - Each path of a photo or screenshot (PNG, JPEG, WebP, GIF, HEIC), PDF or recording (MP3, WAV, M4A, AAC, OGG, Opus, FLAC, WebM, AIFF) is replaced, where it stands, by its **transcript**. The words you typed around it are kept: `so <dropped memo> closes the loop` becomes `so <what was said> closes the loop`.
+  - Several files are read in one call.
+  - The transcript lands in the prompt for you to correct. Enter keeps it as your note.
+  - A copy of each file is kept in the store, and the note records which transcription it came from and whether you changed it.
+- **Source mode:** dropped files are added as sources.
+  - A file outside the sources folder is copied into it, as `name (2).ext` when the name is taken.
+  - An image is transcribed once so it can be searched.
+  - Recordings are not taken as sources.
+- **Query mode:** a dropped file is not sent, and omo says which mode takes it.
+
+## Stopping and quitting
+
+- **Esc** or **ctrl+c** stops the model while it is working.
+- **Ctrl+c** stops a task that is waiting for your answer to a judgement.
+- At any other time, **ctrl+c** quits.
+
+## Commands
+
+Typing `/` completes commands, and their arguments as you type. Tab after a command lists its arguments. An argument typed in full runs with one enter.
+
+| Command | What it does |
+|---|---|
+| `/add <web address or file>` | Adds a web page or PDF, or a local PDF, image or text file, as a source |
+| `/note <text>` | Records a note in your own words and has the model judge it. `/note <path>` transcribes a file first |
+| `/outside on`, `/outside off` | Turns [[Outside Sources]] on or off for this session |
+| `/model` | Asks which tasks to set (all, paths, notes, transcripts, each with its current model), then opens the model selector |
+| `/model map`, `/model judge`, `/model transcribe` | Opens the model selector for one task |
+| `/model [task] <model>` | Sets a signed-in model named exactly (`provider/id`, or an id only one provider offers). Anything else opens the selector, already searching for it. A model that can think is followed by the thinking-level selector; esc there keeps the level |
+| `/thinking` | Asks which tasks to set, then opens the thinking-level selector with the levels the model offers |
+| `/thinking [task] <level>` | Sets the level if the model offers it. Otherwise omo names the levels it does offer, or says the model cannot think |
+| `/login`, `/login <provider>` | Signs in to a model provider, or stores a search service's key (`brave`, `openalex`) |
+| `/logout` | Removes a stored sign-in or key |
+| `/history` | Lists every query of this folder, latest first. Picking one shows it in short and takes it up again, with its latest paths |
+| `/judgements` | Lists judged notes and lets you change what you kept |
+| `/record` | Shows how many mapped passages are understood, read, faded and contradicted, and how many of your notes have an accepted judgement |
+| `/data` | Shows what omo keeps and where. Starts a new ledger, or deletes the ledgers set aside or the whole store (see [[Store and Ledger]]) |
+| `/quit` | Exits |
+
+The tasks are `map` (finding paths for a query), `judge` (checking a note) and `transcribe` (reading your files and image sources).
