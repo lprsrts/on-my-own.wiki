@@ -25,7 +25,7 @@ omo is early, and these are known gaps.
 ## Sign-ins and identity
 
 - A sign-in by device code shows the code and the address, with no key to copy the code or open the browser.
-- OpenRouter gets no app attribution yet. ChatGPT (Codex) requests still say `originator: pi`, as pi-ai sets it. Signing in to xAI sends `referrer: pi`, which pi-ai sets.
+- ChatGPT (Codex) requests still say `originator: pi`, as pi-ai sets it. Signing in to xAI sends `referrer: pi`, which pi-ai sets.
 - pi-ai and pi-tui still read a few `PI_*` environment variables (see [Environment variables](Configuration#environment-variables)).
 
 ## Record

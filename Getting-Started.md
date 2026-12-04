@@ -9,14 +9,24 @@ You do not need the `pi` app. omo uses pi's libraries, not the app, and shares n
 ## Install
 
 ```sh
+npm install -g on-my-own
+```
+
+This installs the `omo` command. Releases are listed on the [releases page](https://github.com/lprsrts/on-my-own/releases).
+
+### From source
+
+```sh
 git clone https://github.com/lprsrts/on-my-own.git
 cd on-my-own
 npm install --ignore-scripts
+npm start -- path/to/sources
 ```
 
-To get the `omo` command on your `PATH`, run `npm link` once in the folder:
+From a checkout, Node runs the TypeScript in `src/` directly. To get an `omo` command that runs your checkout, build it once, then link it:
 
 ```sh
+npm run build
 npm link
 ```
 
@@ -26,7 +36,7 @@ omo works on a **sources folder**: any folder holding what you study, such as Ma
 
 ```sh
 omo path/to/sources
-# or, without npm link:
+# or, from a checkout:
 npm start -- path/to/sources
 ```
 

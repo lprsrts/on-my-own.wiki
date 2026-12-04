@@ -31,7 +31,7 @@ With outside sources on (the default), the guide's **own** search words go to ar
 ## Model providers
 
 - Requests go to the provider of the model each task uses, signed in with your account or key.
-- Providers see `on-my-own` in the `User-Agent`.
+- Providers see `on-my-own` in the `User-Agent`. Providers that credit apps (OpenRouter) are also given the name on-my-own and the product page's address.
 - ChatGPT (Codex) requests still say `originator: pi`, as pi-ai sets it.
 - A consent page, such as ChatGPT's, names on-my-own.
 

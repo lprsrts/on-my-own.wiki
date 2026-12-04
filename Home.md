@@ -1,4 +1,5 @@
-# on-my-own
+![on-my-own](https://on-my-own.pages.dev/assets/banner.webp)
+
 
 **on-my-own** (`omo`) is a terminal app that keeps track of what you understand and shows you where to read next in your own sources.
 
@@ -35,4 +36,4 @@ For example, with a folder of circuit notes and a few Wikipedia articles, you mi
 
 ## Status
 
-omo is early and in active development (version 0.0.1). The record format, the graph's constants and the guide's instructions are all provisional. omo is licensed under the AGPL-3.0-or-later.
+omo is early and in active development. Install it with `npm install -g on-my-own`; the product page is at [on-my-own.pages.dev](https://on-my-own.pages.dev/). omo is built on [Pi](https://github.com/earendil-works/pi)'s libraries by Mario Zechner. The record format, the graph's constants and the guide's instructions are all provisional. omo is licensed under the AGPL-3.0-or-later.
