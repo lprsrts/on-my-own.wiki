@@ -27,7 +27,7 @@ There is **one ledger per person**, `ledger.jsonl`, for every folder they open. 
 
 ### What it records
 
-- **Queries**, each with the folder it was typed in. The same text typed again there, up to case and spacing, keeps its id and becomes the current query again. A folder's current query is its latest one in the ledger, so what you read or note is recorded under it, also after omo is opened again.
+- **Queries**, each with the folder it was typed in. The same text typed again there, up to case and spacing, keeps its id and becomes the current query again. A folder's current query is its latest one in the ledger, so what you read or note is recorded under it, also after omo is opened again. A detour records the query it was typed on the way to as its `parent`, once, when it is first typed. Going back writes the parent's query again, which makes it current.
 - **The guide's maps**: passages, needs and restatements, with the query they were proposed under.
 - **Offered paths**, and **passages read**.
 - **Your notes**, with the passage each was written on, and the transcription a note came from and whether you changed it.
@@ -47,7 +47,7 @@ Pointers in the ledger are lists of unit ids. **The guide's own words are never 
 
 ### History
 
-A folder's history is built from the ledger: one entry per query, with what was read, noted and judged under it, ordered by last activity. A folder opens with its last 10 queries. `/history` lists all of them and takes one up again.
+A folder's history is built from the ledger: one entry per query, with what was read, noted and judged under it, ordered by last activity. A folder opens with its last 10 queries. `/history` lists all of them as a tree of detours and takes one up again.
 
 ## Managing your data
 

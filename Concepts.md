@@ -9,6 +9,7 @@ The words below are used throughout omo, its code and this wiki.
 - **Reading room**: omo's copy of a sources folder, kept in its store. It holds one *reading copy* per source: the text of a PDF page by page, a web page as Markdown, the transcript of an image. The reading room is the only folder the model can see.
 
 - **Query**: Whatever you type in query mode: a question, a topic, a term, "where do I begin", a week or chapter to catch up on. The model works out what you are after. A query belongs to the folder it was typed in, and typing the same text again there takes the same query up again.
+- **Detour**: A query typed while the current one still has passages to read. It goes back to that query once its own list is empty, or with `/back`.
 
 - **Note**: Something you wrote in your own words, typed or transcribed from your handwriting or voice. A note is the only evidence omo takes of what you understand.
 

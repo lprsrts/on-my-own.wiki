@@ -41,6 +41,8 @@ What you type is given to the guide as it is, with today's date and your record.
 
 If the sources hold nothing that leads there, the guide calls `offer_paths` with an empty list.
 
+A **detour** (see [Detours](Using-omo#detours)) is told as one: the queries it is on the way to and the passage you read last there. The guide is asked to map what you are after now, in the sense it has where you met it, and not the way to the first query again. A passage on that way which answers it can be in the detour too, marked `↩`. A note judged under a detour is told the query the detour came from too.
+
 omo then widens each pointer to whole units, refuses pointers that do not resolve, refuses needs or restates links that would make a circle, records the map in the ledger, and computes what to show you (see [[The Understanding Graph]]).
 
 ## Judging a note

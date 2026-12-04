@@ -45,6 +45,19 @@ A mark before a path tells you more about it:
 | Mark | Meaning |
 |---|---|
 | `↻` | You understood it before, and it has faded since. Read it again to refresh it |
+| `↩` | On a detour: the query you came from needs this passage too, so it is also on the way back |
+
+## Detours
+
+A query you type while the current one still has passages to read is a **detour** of it. You met a term on page 30 and want to know what it means, without losing your place.
+
+- The guide is told it is a detour: the query you were on your way to, and the passage you read last there. It maps what you asked in the sense it has there, not the way to the first query again.
+- Above the path list, the way you are on: `series resistors › Zustandsbegriff`.
+- A detour is **done** when its list is empty: you read its passages, or a note you accepted covers them. omo then says `back to: …` and shows the first query's list again, with what your reading opened in it. A detour that finds nothing goes back at once.
+- **`/back`** leaves a detour unfinished and goes back to the query it came from. It stays in `/history`, where you can take it up again.
+- A detour can have detours of its own. Each closes back into the query it was typed on the way to.
+
+Words you typed before in this folder are that query again, wherever it sits: they do not become a detour. With nothing left to read, new words start a query of their own.
 
 ## The prompt and its modes
 
@@ -70,7 +83,7 @@ A note is something you write in your own words. The model checks each statement
 
 Then the question appears in place of the prompt: your note again, one row per passage with its place and first words, and a line on what agreeing with each kind does. Each row starts agreed with (✓). **Space** switches the selected row between agreeing and disagreeing (✗), and its words change with it. **Enter** confirms, and **esc** disagrees with all of them. Only the passages you agree with count. A disagreement is recorded as your contest and changes nothing. A judgement that points at nothing is not shown to you.
 
-The question's title and the words on each row are written by the notes model, in your note's own terms. For a note that point particles have no volume, the title might read *Do these say what you said about volume?*, and a row *says mass has no volume*, which turns into *doesn't say mass has no volume* when you disagree. Until those words come, usually within a second or two, the question shows fixed ones: *Do these passages match your note?*, and rows that read *says the same* / *doesn't say the same*, *says otherwise* / *doesn't say otherwise*, or *you left this out* / *not needed here*. These labels are the only text a model writes for you to read. They only ask or name what you are choosing, and never explain or say whether you are right. A title over 80 characters, a row over 48, or labels that take longer than 8 seconds are not shown, and the fixed words stay. Rows are replaced all together or not at all.
+The question's title and the words on each row are written by the notes model, in your note's own terms. For a note that point particles have no volume, the title might read *Do these say what you said about volume?*, and a row *says mass has no volume*, which turns into *doesn't say mass has no volume* when you disagree. Until those words come, usually within a second or two, the question shows fixed ones: *Do these passages match your note?*, and rows that read *says the same* / *doesn't say the same*, *says otherwise* / *doesn't say otherwise*, or *you left this out* / *not needed here*. These labels are the only text a model writes for you to read. They only ask or name what you are choosing, and never explain or say whether you are right. A title over 80 characters, a row over 60, or labels that take longer than 8 seconds are not shown, and the fixed words stay. Rows are replaced all together or not at all.
 
 `/judgements` lists the judged notes of this folder, latest first, with what you kept of each, and lets you change your answer. The change applies as if you had given it the first time: the graph is rebuilt from the record with your final answers.
 
@@ -113,7 +126,8 @@ Typing `/` completes commands, and their arguments as you type. Tab after a comm
 | `/thinking [task] <level>` | Sets the level if the model offers it. Otherwise omo names the levels it does offer, or says the model cannot think |
 | `/login`, `/login <provider>` | Signs in to a model provider, or stores a search service's key (`brave`, `openalex`) |
 | `/logout` | Removes a stored sign-in or key |
-| `/history` | Lists every query of this folder, latest first. Picking one shows it in short and takes it up again, with its latest paths |
+| `/history` | Lists every query of this folder as a tree, latest first, each detour under the query it came from, with how many passages it still has to read. Picking one shows it in short and takes it up again, with its latest paths |
+| `/back` | Leaves the current detour unfinished and goes back to the query it came from |
 | `/judgements` | Lists judged notes and lets you change what you kept |
 | `/record` | Shows how many mapped passages are understood, read, faded and contradicted, and how many of your notes have an accepted judgement |
 | `/data` | Shows what omo keeps and where. Starts a new ledger, or deletes the ledgers set aside or the whole store (see [[Store and Ledger]]) |
