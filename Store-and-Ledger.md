@@ -101,18 +101,23 @@ Understanding is shared by every folder: a passage understood in a deleted folde
 
 ### Exporting
 
-`/export [folder]`, also in `/data`, writes the open folder's record as Markdown pages, to read outside omo: as a vault in Obsidian, or in any Markdown viewer. They go in a directory named for the folder, under the place given, the one used last (`exportTo` in `config.json`), or `~/omo-export`. A place inside the folder is refused, since omo would read it as sources.
+`/export [folder]`, also in `/data`, writes your whole record as an Obsidian vault: a document of what you understand, to read and see outside omo. Each folder omo has a history in is a folder of the vault, and Obsidian's graph view draws your understanding: your notes, the passages you understood, read or were judged against, what they rest on, and what is next. It goes to the place given, the one used last (`exportTo` in `config.json`), or `~/omo-export`; open that place as a vault in Obsidian. A place inside a folder omo reads is refused, since omo would read it as sources.
 
-| Page | Holds |
+| Note | Holds |
 |---|---|
-| `<folder>.md` | The folder's path, your numbers as `/record` shows them, its queries as a tree of detours, your notes, and the passages met, grouped by where you stand with them |
-| `Queries/<day> <query>.md` | The way to the query if it is a detour, its detours, and what happened under it in order: each passage read, in full (a PDF passage as its page, with the text read from it folded), each note, each judgement |
-| `Notes/<day> <first words>.md` | Your note as written, the query it was written under, the passage it was written on, and its judgement: each passage, what it says of the note, and whether you agreed |
-| `Passages/<place>.md` | The passage as it stands (a PDF passage as its page), a link to open it where it is, where you stand with it, and when it was read and judged |
-| `assets/` | The page images |
+| `<folder>/<folder>.md` | What I understand there: the passages you understood, each with the notes that say it in your words; those you read but have not shown in your own words; those that faded, worth reading again; those a note you accepted went against; the next steps of each query; then your notes, your queries as a tree of detours, and the sources |
+| `<folder>/sources/<file>.md` | Where the source is, and its passages in the order they stand in it, each with where you stand |
+| `<folder>/passages/<title> (<file> p.<page>).md` | The passage as it stands (a PDF passage as its page, its text folded), a link to open it where it is, your notes that say what it says (in your own words), its relations, and when it was read and judged |
+| `<folder>/queries/<query>.md` | The query it is a detour on the way to, your way along its map (the passages you met and the next steps, with where you stand, and how many are not reached yet), and what happened under it in order |
+| `<folder>/notes/<first words>.md` | Your note as written, the query it was written under, the passage it was written on, and its judgement: each passage, what it says of the note, and whether you agreed |
+| `<folder>/assets/` | The page images |
 
-Only your words, the sources' words and pointers go in: no model text. Pages link to each other with ordinary Markdown links, so the links work in any viewer and Obsidian draws its graph and backlinks from them. Pages start with a few properties (`omo: query`, `date`, `state`), which Obsidian shows and can search.
+A passage is named by the words it sits under in its source, and the source: in Markdown and web pages the heading above it, in a PDF the numbered section heading above it on its page or else the page's title (the line in the largest type, leaving out a course name that heads most pages), in a plain file the nearest short line standing alone above it. A passage with none of these, such as an article's opening paragraph, is named by its first words. Only your words, the sources' words and pointers go in: no model text.
 
-Exporting again into the same place brings the pages up to date: omo writes its pages again, and removes those it wrote before that are no longer in the record, such as a deleted note's. It keeps a list of what it wrote in `.omo-export.json` for this, and touches nothing else there, so pages of your own in the vault stay.
+The passages are yours: those you read, wrote on or were judged against, and the next steps of each query, the first three its map offers now that all they need is read or understood (`omo/next`). The rest of a map is the guide's suggestion, not your understanding, and stays out. A passage is understood when a note of yours that you accepted says what it says; that note is its understanding in your own words. Notes link to each other with wikilinks under `## Relations`, which are the graph's edges: a passage is in its source, needs first the passages the guide found it needs (with how many queries found the step), is needed by those that need it, states the same as those that state the same, and is on the way to the queries whose maps hold it, or is the next step on the way. A passage in two folders' sources belongs to the first that met it, the open folder first. One whose source is no longer in any folder is kept as the record quoted it.
+
+Notes carry properties (`type`, `tags`, `state`, `date`), which Obsidian shows and can search. They are tagged by what they are (`omo/folder`, `omo/source`, `omo/passage`, `omo/query`, `omo/note`), and each passage by where you stand: `omo/understood`, `omo/read`, `omo/restated`, `omo/faded`, `omo/contradicted`, `omo/next`, or `omo/not-read` (met only in a judgement). When the place is not inside an Obsidian vault already and has no graph settings of its own, omo writes `.obsidian/graph.json` there, colouring the graph view by these tags; a vault's own settings are never changed.
+
+Exporting again into the same place brings the vault up to date: omo writes its notes again, and removes those it wrote before that are no longer in the record, such as a deleted note's. It keeps a list of what it wrote in `.omo-export.json` for this, and touches nothing else there, so notes of your own in the vault stay. What an export of one folder, as omo first wrote them, left in the place is removed the same way.
 
 To back up everything omo knows about you, copy `ledger.jsonl`. The reading rooms can be rebuilt from your sources and the `web/` originals.

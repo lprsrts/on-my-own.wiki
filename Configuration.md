@@ -40,7 +40,7 @@ Every key is optional. Most are set by commands, and you can also edit the file 
 | `defaultThinking` | level | The thinking level for every task without its own | `/thinking` for all tasks |
 | `thinking.map`, `thinking.judge`, `thinking.transcribe` | level | A thinking level for one task | `/thinking <task>` |
 | `screen` | `"fullscreen"`, `"inline"` | How omo draws. `fullscreen` (the default) scrolls the whole record itself; `inline` draws in the terminal's scrollback | `/fullscreen`, `/inline` |
-| `exportTo` | A folder | Where `/export` writes when no folder is given: each exported folder gets a directory in it. Unset, `~/omo-export` | `/export <folder>` |
+| `exportTo` | A folder | Where `/export` writes the vault when no folder is given: each folder of the record gets a directory in it. Unset, `~/omo-export` | `/export <folder>` |
 | `theme` | `"system"`, `"dark"`, `"light"` | Colours. `system` (the default) picks light or dark from the terminal's `COLORFGBG` | by hand |
 | `outside` | boolean | Whether outside sources are on when omo starts. On unless set to `false` | by hand. `/outside` changes only the session |
 | `limits` | object | Limits on the guide; see below | by hand |

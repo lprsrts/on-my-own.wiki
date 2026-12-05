@@ -145,7 +145,7 @@ Typing `/` completes commands, and their arguments as you type. Tab after a comm
 | `/fullscreen`, `/inline` | Switches between drawing fullscreen, with the whole record scrolling, and drawing in the terminal's scrollback. Remembered for the next start |
 | `/judgements` | Lists judged notes. Picking one offers to change what you kept, or to delete the note with its judgement |
 | `/record` | Shows how many mapped passages are understood, read, faded and contradicted, and how many of your notes have an accepted judgement |
-| `/export [folder]` | Writes this folder's record as Markdown pages, for Obsidian or any Markdown viewer, into a directory named for the folder under the place given, or the one used last, or `~/omo-export` (see [[Store and Ledger]]) |
+| `/export [folder]` | Writes your whole record as an Obsidian vault of what you understand, a folder of it for each folder, at the place given, or the one used last, or `~/omo-export`; Obsidian's graph view shows the understanding graph (see [[Store and Ledger]]) |
 | `/data` | Shows what omo keeps and where. Lists the folders it knows, each with its history and copies to delete; starts a new ledger; deletes the ledgers set aside, copies nothing uses, or the whole store (see [[Store and Ledger]]) |
 | `/quit` | Exits |
 
