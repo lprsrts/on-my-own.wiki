@@ -150,3 +150,30 @@ Typing `/` completes commands, and their arguments as you type. Tab after a comm
 | `/quit` | Exits |
 
 The tasks are `map` (finding paths for a query), `judge` (checking a note) and `transcribe` (reading your files and image sources).
+
+## From the shell
+
+Some of omo works without opening the interface. These commands read your record, print it, and exit. They do not ask a model, and they neither read nor change your sources folders.
+
+| Command | What it prints |
+|---|---|
+| `omo record` | What you understand: the passages you understood, each with your note that says it in your own words, then what you read but have not put in your own words, what faded, what a note of yours contradicted, and the next steps of each query. The same as the folder's note in an export |
+| `omo history` | Your queries, newest first, each detour under the query it was on the way to, with what was read and written under each and how many passages are left to read |
+| `omo folders` | The folders omo keeps a record of: where each is, whether it is still there, what was done in it, and the size of its copies |
+| `omo export [place]` | Writes your whole record as an Obsidian vault, as `/export` does |
+| `omo completion [zsh\|bash]` | The tab completion script for your shell (the one `$SHELL` names, if none is given) |
+| `omo --help`, `omo --version` | Help, and omo's version |
+
+`omo record` and `omo history` tell of the folder you are in, or the one given with `--folder <dir>`. In a folder omo has no record of, they tell of every folder; `--all` asks for every folder anywhere. `--json` prints any of them as JSON, for scripts and agents.
+
+A sources folder named like a command opens with a path: `omo ./record`.
+
+### Tab completion
+
+Tab then completes omo's commands, their options, and folders wherever a folder goes: the folder to open, `--folder`, and the place `omo export` writes to. Load it when your shell starts. For zsh, add this to `~/.zshrc` after `compinit`:
+
+```sh
+eval "$(omo completion zsh)"
+```
+
+For bash, add `eval "$(omo completion bash)"` to `~/.bashrc`. In zsh you can instead save the script as `_omo` in a folder on `$fpath`: `omo completion zsh > ~/.zsh/completions/_omo`.

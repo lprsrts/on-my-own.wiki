@@ -40,6 +40,8 @@ omo path/to/sources
 npm start -- path/to/sources
 ```
 
+`omo record` prints what you understand there without opening omo, and `omo --help` lists the other commands (see [[Using omo]]).
+
 omo never writes into this folder on its own. It keeps reading copies of your sources in its own store (see [[Store and Ledger]]). The one exception is a file you ask it to add: that file is copied into the folder.
 
 ## Sign in
