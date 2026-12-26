@@ -1,3 +1,5 @@
+> **on-my-own is retired and no longer developed.** Its successor is [Epistegraph](https://epistegraph.com) ([GitHub](https://github.com/lprsrts/epistegraph), [wiki](https://github.com/lprsrts/epistegraph/wiki)): `uv tool install epistegraph`. These pages describe on-my-own 0.1.0, its last version.
+
 ![on-my-own](https://omo.lprsrts.com/assets/banner.webp)
 
 
@@ -36,4 +38,4 @@ For example, with a folder of circuit notes and a few Wikipedia articles, you mi
 
 ## Status
 
-omo is early and in active development. Install it with `npm install -g on-my-own`; the product page is at [omo.lprsrts.com](https://omo.lprsrts.com/). omo is built on [Pi](https://github.com/earendil-works/pi)'s libraries by Mario Zechner. The record format, the graph's constants and the guide's instructions are all provisional. omo is licensed under the AGPL-3.0-or-later.
+omo is retired. Its last version is 0.1.0, which `npm install -g on-my-own` still installs. omo is built on [Pi](https://github.com/earendil-works/pi)'s libraries by Mario Zechner. omo is licensed under the AGPL-3.0-or-later.
